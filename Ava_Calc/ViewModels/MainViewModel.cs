@@ -8,7 +8,7 @@ public partial class MainViewModel : ViewModelBase
     private string _greeting = "Hello Avalonia!";
 
     [ObservableProperty]
-    private string _prop = "prop";
+    private string _prop = "usial prop";
 
     private int _count = 0;
 }

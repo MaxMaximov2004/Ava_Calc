@@ -3,21 +3,46 @@
         xmlns:vm="using:Ava_Calc.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="200"
+        mc:Ignorable="d" d:DesignWidth="100" d:DesignHeight="200"
         x:Class="Ava_Calc.Views.MainWindow"
-        x:DataType="vm:MainViewModel"
+        x:DataType="vm:SimpleCalc"
         Icon="/Assets/avalonia-logo.ico"
+        Width="200" Height="400"
         Title="Ava_Calc">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
+        <vm:SimpleCalc />
     </Design.DataContext>
+    
+    <StackPanel Margin="5,5,5,5">
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <TextBlock Text="{Binding Answer}"/>
+        <TextBox Text= "{Binding X}"/>
+        <TextBox Text = "{Binding Y}" />
 
+        <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch" >
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Row="0" Grid.Column="0" Click="Button_Click" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> - </Button>
+            <Button Grid.Row="0" Grid.Column="1" Click="Button_Click_1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> + </Button>
+            <Button Grid.Row="1" Grid.Column="0" Click="Button_Click_2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> * </Button>
+            <Button Grid.Row="1" Grid.Column="1" Click="Button_Click_3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> / </Button>
+            <Button Grid.Row="2" Grid.Column="0" Click="Button_Click_4" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"> = </Button>
+
+
+        </Grid>
+
+    </StackPanel>
       
 </Window>
